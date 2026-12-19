@@ -1,0 +1,19 @@
+{
+  "sourceRepository": "https://gitlab.com/cable-mc/cobblemon",
+  "sourceRef": "main",
+  "sourceRevision": "5aba9a9c58f657037e336151589ef5fed2e11421",
+  "importedImplementedSpecies": 905,
+  "sourceSpeciesDefinitions": 1025,
+  "missingSourceAnimations": [
+    "bounsweet",
+    "pyukumuku"
+  ],
+  "importedAssetDirectories": [
+    "bedrock/pokemon/models",
+    "bedrock/pokemon/animations",
+    "bedrock/pokemon/posers",
+    "bedrock/pokemon/resolvers",
+    "textures/pokemon"
+  ],
+  "sourceAssetFolders": 905
+}

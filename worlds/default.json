@@ -1,0 +1,542 @@
+{
+  "version": 1,
+  "seed": 343919253,
+  "blocks": [
+    {
+      "x": 353,
+      "y": 8,
+      "z": 0,
+      "block": 0
+    },
+    {
+      "x": 370,
+      "y": 10,
+      "z": 3,
+      "block": 0
+    },
+    {
+      "x": 401,
+      "y": 13,
+      "z": -1,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 13,
+      "z": -1,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 14,
+      "z": -1,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 14,
+      "z": -2,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 15,
+      "z": -3,
+      "block": 0
+    },
+    {
+      "x": 403,
+      "y": 15,
+      "z": -3,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 15,
+      "z": -1,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 15,
+      "z": -2,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 16,
+      "z": -2,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 16,
+      "z": -3,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 17,
+      "z": -3,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 17,
+      "z": -4,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 18,
+      "z": -4,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 18,
+      "z": -3,
+      "block": 0
+    },
+    {
+      "x": 403,
+      "y": 18,
+      "z": -4,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 16,
+      "z": -4,
+      "block": 0
+    },
+    {
+      "x": 403,
+      "y": 19,
+      "z": -3,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 19,
+      "z": -4,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 18,
+      "z": -2,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 17,
+      "z": -5,
+      "block": 0
+    },
+    {
+      "x": 402,
+      "y": 18,
+      "z": -7,
+      "block": 0
+    },
+    {
+      "x": 544,
+      "y": 13,
+      "z": 19,
+      "block": 0
+    },
+    {
+      "x": 41,
+      "y": 13,
+      "z": -35,
+      "block": 0
+    },
+    {
+      "x": 41,
+      "y": 13,
+      "z": -34,
+      "block": 0
+    },
+    {
+      "x": 41,
+      "y": 14,
+      "z": -34,
+      "block": 0
+    },
+    {
+      "x": 41,
+      "y": 15,
+      "z": -34,
+      "block": 0
+    },
+    {
+      "x": -59,
+      "y": 11,
+      "z": -32,
+      "block": 0
+    },
+    {
+      "x": -323,
+      "y": 9,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -324,
+      "y": 9,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -323,
+      "y": 10,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -323,
+      "y": 11,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -324,
+      "y": 11,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -323,
+      "y": 12,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -324,
+      "y": 12,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -325,
+      "y": 12,
+      "z": -45,
+      "block": 0
+    },
+    {
+      "x": -323,
+      "y": 8,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -324,
+      "y": 10,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -325,
+      "y": 12,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -325,
+      "y": 10,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -325,
+      "y": 11,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -326,
+      "y": 12,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -327,
+      "y": 12,
+      "z": -46,
+      "block": 0
+    },
+    {
+      "x": -326,
+      "y": 11,
+      "z": -46,
+      "block": 0
+    }
+  ],
+  "wildSpawns": [
+    {
+      "id": "wild_1",
+      "speciesSlug": "pikachu",
+      "level": 4,
+      "shiny": false,
+      "x": -4.386619095366408,
+      "y": 13,
+      "z": -5.532942619948363,
+      "yaw": 2.5054113661844832,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_2",
+      "speciesSlug": "pidgey",
+      "level": 3,
+      "shiny": false,
+      "x": 5.348727619232768,
+      "y": 14.696453871650029,
+      "z": -0.016945222124410006,
+      "yaw": 2.444698335076453,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_3",
+      "speciesSlug": "eevee",
+      "level": 5,
+      "shiny": false,
+      "x": -2.0133697025744026,
+      "y": 13,
+      "z": 7.242937829096422,
+      "yaw": -2.911719267241856,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_4",
+      "speciesSlug": "rattata",
+      "level": 3,
+      "shiny": false,
+      "x": 4.191000801325937,
+      "y": 13,
+      "z": 8.319002136036683,
+      "yaw": 1.0289562871790077,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_5",
+      "speciesSlug": "bulbasaur",
+      "level": 5,
+      "shiny": false,
+      "x": -10.43164714863191,
+      "y": 13,
+      "z": -11.229810705695506,
+      "yaw": -0.8538654042514191,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_6",
+      "speciesSlug": "charmander",
+      "level": 5,
+      "shiny": false,
+      "x": 12.09907460131791,
+      "y": 13,
+      "z": -11.96414955463201,
+      "yaw": 0.12904048913444344,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_7",
+      "speciesSlug": "squirtle",
+      "level": 5,
+      "shiny": false,
+      "x": 10.759364873504548,
+      "y": 13,
+      "z": 7.342514620003582,
+      "yaw": 2.06894047931055,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_8",
+      "speciesSlug": "jigglypuff",
+      "level": 4,
+      "shiny": false,
+      "x": -13.711932883460914,
+      "y": 13,
+      "z": 3.4105018378452807,
+      "yaw": 2.4398775040445706,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_9",
+      "speciesSlug": "sigilyph",
+      "level": 5,
+      "shiny": false,
+      "x": 6.108451308468713,
+      "y": 14.113385008953644,
+      "z": 6.284212963648009,
+      "yaw": -1.6969553278148313,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_10",
+      "speciesSlug": "dubwool",
+      "level": 10,
+      "shiny": false,
+      "x": -8.141631314151676,
+      "y": 13,
+      "z": -9.276823634584417,
+      "yaw": 0.2664361582811079,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_31",
+      "speciesSlug": "rabsca",
+      "level": 2,
+      "shiny": false,
+      "x": -1.8138597345404688,
+      "y": 14.060835943610837,
+      "z": 11.658769721761136,
+      "yaw": 2.968034554402706,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_42",
+      "speciesSlug": "wooloo",
+      "level": 3,
+      "shiny": false,
+      "x": 10.188456891135667,
+      "y": 13,
+      "z": -12.360122557649015,
+      "yaw": -0.27155142313116326,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_44",
+      "speciesSlug": "fletchinder",
+      "level": 6,
+      "shiny": false,
+      "x": 9.71342215925129,
+      "y": 14.412988710180485,
+      "z": -6.527356910577396,
+      "yaw": -0.08765269155735696,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_45",
+      "speciesSlug": "blitzle",
+      "level": 9,
+      "shiny": false,
+      "x": -9.878070202861933,
+      "y": 13,
+      "z": -5.290264099738877,
+      "yaw": 2.926661045691684,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_48",
+      "speciesSlug": "rowlet",
+      "level": 5,
+      "shiny": false,
+      "x": -7.041278338333438,
+      "y": 13,
+      "z": 2.272318768225227,
+      "yaw": -0.6919369754742615,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_50",
+      "speciesSlug": "swellow",
+      "level": 7,
+      "shiny": false,
+      "x": 13.13865924531987,
+      "y": 14.69359154642879,
+      "z": -0.09874617626461758,
+      "yaw": 2.4113901273037133,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_60",
+      "speciesSlug": "ledyba",
+      "level": 9,
+      "shiny": false,
+      "x": 4.713139643944516,
+      "y": 14.719818875798573,
+      "z": -4.128194657761876,
+      "yaw": -2.4711268932722,
+      "inBattleWith": null
+    },
+    {
+      "id": "wild_62",
+      "speciesSlug": "drilbur",
+      "level": 17,
+      "shiny": false,
+      "x": -361.17454464323106,
+      "y": 14,
+      "z": -29.218038622701535,
+      "yaw": -2.122443318339835,
+      "inBattleWith": null
+    }
+  ],
+  "chatHistory": [
+    {
+      "id": "sys_welcome",
+      "senderId": "system",
+      "senderName": "CobbleCraft",
+      "text": "Üdv a végtelen Cobblemon világban! Nyomj E-t egy vad lény mellett a harchoz, vagy Q-t Pokélabda dobásához.",
+      "timestamp": 1797680868580,
+      "system": true
+    },
+    {
+      "id": "sys_1797680869161_trainer_1",
+      "senderId": "system",
+      "senderName": "Rendszer",
+      "text": "Conan csatlakozott a világhoz.",
+      "timestamp": 1797680869161,
+      "system": true
+    },
+    {
+      "id": "sys_1797680870472_trainer_2",
+      "senderId": "system",
+      "senderName": "Rendszer",
+      "text": "Cubone Visual Test csatlakozott a világhoz.",
+      "timestamp": 1797680870472,
+      "system": true
+    },
+    {
+      "id": "sys_1797680890089_trainer_3",
+      "senderId": "system",
+      "senderName": "Rendszer",
+      "text": "Conan csatlakozott a világhoz.",
+      "timestamp": 1797680890089,
+      "system": true
+    },
+    {
+      "id": "sys_1797681543828_trainer_1",
+      "senderId": "system",
+      "senderName": "Rendszer",
+      "text": "Cubone Visual Test csatlakozott a világhoz.",
+      "timestamp": 1797681543828,
+      "system": true
+    },
+    {
+      "id": "sys_1797681544083_trainer_2",
+      "senderId": "system",
+      "senderName": "Rendszer",
+      "text": "Conan csatlakozott a világhoz.",
+      "timestamp": 1797681544083,
+      "system": true
+    },
+    {
+      "id": "sys_1797688429688_trainer_3",
+      "senderId": "system",
+      "senderName": "Rendszer",
+      "text": "Conan csatlakozott a világhoz.",
+      "timestamp": 1797688429688,
+      "system": true
+    }
+  ],
+  "environment": {
+    "timeMinutes": 1200,
+    "dayCount": 45,
+    "season": "autumn",
+    "weather": "fog",
+    "autoCycle": true
+  },
+  "nextWildSeq": 63
+}

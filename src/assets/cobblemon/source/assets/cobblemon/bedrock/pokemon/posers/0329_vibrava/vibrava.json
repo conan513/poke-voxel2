@@ -1,0 +1,60 @@
+{
+   "portraitScale": 1.36,
+   "portraitTranslation": [-0.37, -0.55, 0.0],
+   "profileScale": 0.54,
+   "profileTranslation": [0.01, 0.71, 0],
+   "rootBone": "vibrava",
+   "animations": {
+      "cry": "q.bedrock_stateful('vibrava', 'cry')"
+   },
+   "poses": {
+     "standing": {
+       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+       "animations": [
+         "q.look('head')",
+         "q.bedrock('vibrava', 'ground_idle')"
+       ],
+       "quirks": [
+         "q.bedrock_quirk('vibrava', q.array('look_left_quirk', 'look_right_quirk'), 30, 90, 1)"
+       ]
+     },
+     "walking": {
+       "poseTypes": ["WALK"],
+       "animations": [
+         "q.bedrock('vibrava', 'air_fly')"
+       ],
+       "transformedParts": [
+         {
+           "part": "body",
+           "position": [0, -10, 0],
+           "rotation": [0, 0, 0],
+           "isVisible": true
+         }
+       ]
+     },
+     "hover": {
+      "poseTypes": ["HOVER"],
+      "isBattle": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('vibrava', 'air_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vibrava', q.array('look_left_quirk', 'look_right_quirk'), 30, 90, 1)"
+      ]
+    },
+    "fly": {
+      "poseTypes": ["FLY"],
+      "animations": [
+        "q.bedrock('vibrava', 'air_fly')"
+      ]
+    },
+     "sleep": {
+       "poseTypes": ["SLEEP"],
+       "animations": ["q.bedrock('vibrava', 'sleep')"],
+       "namedAnimations": {
+           "cry": "q.bedrock_stateful('dummy', 'cry')"
+         }
+      }
+   }
+ }

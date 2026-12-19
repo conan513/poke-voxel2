@@ -1,0 +1,61 @@
+{
+   "portraitScale": 1.5,
+   "portraitTranslation": [-0.52, -0.54, 0],
+   "profileScale": 0.9,
+   "profileTranslation": [0.12, 0.33, 0],
+   "rootBone": "trapinch",
+   "animations": {
+      "cry": "q.bedrock_stateful('trapinch', 'cry')"
+   },
+   "poses": {
+     "battle-standing": {
+       "poseTypes": ["STAND"],
+       "isBattle": true,
+       "animations": [
+         "q.look('head')",
+         "q.bedrock('trapinch', 'battle_idle')"
+       ],
+       "quirks": [
+         "q.bedrock_quirk('trapinch', 'blink')"
+       ]
+     },
+     "battle-sleep": {
+      "poseTypes": ["SLEEP"],
+      "isBattle": true,
+      "animations": ["q.bedrock('trapinch', 'battle_sleep')"],
+      "namedAnimations": {
+          "cry": "q.bedrock_stateful('dummy', 'cry')"
+        },
+      "quirks": []
+     },
+     "standing": {
+       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+       "isBattle": false,
+       "animations": [
+         "q.look('head')",
+         "q.bedrock('trapinch', 'ground_idle')"
+       ],
+       "quirks": [
+         "q.bedrock_quirk('trapinch', 'blink')"
+       ]
+     },
+     "walking": {
+       "poseTypes": ["WALK"],
+       "animations": [
+         "q.bedrock('trapinch', 'ground_walk')"
+       ],
+       "quirks": [
+         "q.bedrock_quirk('trapinch', 'blink')"
+       ]
+     },
+     "sleep": {
+       "poseTypes": ["SLEEP"],
+       "isBattle": false,
+       "animations": ["q.bedrock('trapinch', 'sleep')"],
+       "namedAnimations": {
+           "cry": "q.bedrock_stateful('dummy', 'cry')"
+         },
+       "quirks": []
+     }
+   }
+ }

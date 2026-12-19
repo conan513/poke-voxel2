@@ -1,0 +1,290 @@
+{
+  "implemented": true,
+  "nationalPokedexNumber": 227,
+  "name": "Skarmory",
+  "primaryType": "steel",
+  "secondaryType": "flying",
+  "maleRatio": 0.5,
+  "height": 17,
+  "weight": 505,
+  "silenceStepSounds": true,
+  "pokedex": [
+    "cobblemon.species.skarmory.desc"
+  ],
+  "labels": [
+    "gen2"
+  ],
+  "aspects": [],
+  "abilities": [
+    "keeneye",
+    "sturdy",
+    "h:weakarmor"
+  ],
+  "eggGroups": [
+    "flying"
+  ],
+  "baseStats": {
+    "hp": 65,
+    "attack": 80,
+    "defence": 140,
+    "special_attack": 40,
+    "special_defence": 70,
+    "speed": 70
+  },
+  "evYield": {
+    "hp": 0,
+    "attack": 0,
+    "defence": 2,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "baseExperienceYield": 163,
+  "experienceGroup": "slow",
+  "catchRate": 25,
+  "eggCycles": 25,
+  "baseFriendship": 50,
+  "baseScale": 0.9,
+  "hitbox": {
+    "height": 1.8,
+    "fixed": false,
+    "width": 0.8
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "rideSounds": [
+          {
+            "muffleEnabled": true,
+            "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
+            "playForNonPassengers": false,
+            "playForPassengers": true,
+            "soundLocation": "cobblemon:ride.loop.wind.stereo",
+            "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
+          },
+          {
+            "muffleEnabled": true,
+            "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
+            "playForNonPassengers": true,
+            "playForPassengers": false,
+            "soundLocation": "cobblemon:ride.loop.wind.mono",
+            "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
+          }
+        ],
+        "stats": {
+          "ACCELERATION": "35-50",
+          "JUMP": "50-70",
+          "SKILL": "30-55",
+          "SPEED": "30-50",
+          "STAMINA": "50-75"
+        }
+      },
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "50-65",
+          "JUMP": "25-35",
+          "SKILL": "20-35",
+          "SPEED": "30-45",
+          "STAMINA": "30-55"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  },
+  "behaviour": {
+    "combat": {
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    },
+    "herd": {
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "skarmory mega=false",
+          "tier": 1
+        },
+        {
+          "pokemon": "skarmory mega",
+          "tier": 2
+        }
+      ]
+    },
+    "moving": {
+      "fly": {
+        "canFly": true
+      },
+      "swim": {
+        "avoidsWater": true
+      },
+      "walk": {
+        "walkSpeed": 0.2
+      }
+    },
+    "resting": {
+      "canSleep": true,
+      "drowsyChance": 0.0333,
+      "light": "0-4",
+      "rouseChance": 0.0042
+    }
+  },
+  "drops": {
+    "amount": 3,
+    "entries": [
+      {
+        "item": "cobblemon:sharp_beak",
+        "percentage": 5.0
+      },
+      {
+        "item": "cobblemon:metal_coat",
+        "percentage": 5.0
+      },
+      {
+        "item": "cobblemon:pinap_berry",
+        "percentage": 5.0
+      }
+    ]
+  },
+  "moves": [
+    "1:leer",
+    "1:peck",
+    "1:feint",
+    "1:nightslash",
+    "1:autotomize",
+    "4:sandattack",
+    "8:furyattack",
+    "12:metalclaw",
+    "16:agility",
+    "20:wingattack",
+    "24:slash",
+    "28:steelwing",
+    "32:payback",
+    "36:drillpeck",
+    "40:metalsound",
+    "44:spikes",
+    "48:irondefense",
+    "52:bravebird",
+    "egg:aircutter",
+    "egg:curse",
+    "egg:drillpeck",
+    "egg:feint",
+    "egg:nightslash",
+    "egg:pursuit",
+    "egg:roost",
+    "egg:skyattack",
+    "egg:whirlwind",
+    "tm:aerialace",
+    "tm:agility",
+    "tm:aircutter",
+    "tm:airslash",
+    "tm:assurance",
+    "tm:bodypress",
+    "tm:bravebird",
+    "tm:curse",
+    "tm:cut",
+    "tm:darkpulse",
+    "tm:defog",
+    "tm:drillrun",
+    "tm:dualwingbeat",
+    "tm:endure",
+    "tm:facade",
+    "tm:flash",
+    "tm:flashcannon",
+    "tm:fly",
+    "tm:furycutter",
+    "tm:gigaimpact",
+    "tm:guardswap",
+    "tm:hurricane",
+    "tm:hyperbeam",
+    "tm:icywind",
+    "tm:irondefense",
+    "tm:ironhead",
+    "tm:metalclaw",
+    "tm:metalsound",
+    "tm:ominouswind",
+    "tm:payback",
+    "tm:pluck",
+    "tm:protect",
+    "tm:rest",
+    "tm:reversal",
+    "tm:roar",
+    "tm:rockslide",
+    "tm:rocksmash",
+    "tm:rocktomb",
+    "tm:roost",
+    "tm:sandstorm",
+    "tm:sandtomb",
+    "tm:skyattack",
+    "tm:skydrop",
+    "tm:sleeptalk",
+    "tm:spikes",
+    "tm:stealthrock",
+    "tm:steelbeam",
+    "tm:steelwing",
+    "tm:substitute",
+    "tm:sunnyday",
+    "tm:swift",
+    "tm:swordsdance",
+    "tm:tailwind",
+    "tm:takedown",
+    "tm:taunt",
+    "tm:terablast",
+    "tm:thief",
+    "tm:torment",
+    "tm:twister",
+    "tm:xscissor",
+    "tutor:aerialace",
+    "tutor:aircutter",
+    "tutor:darkpulse",
+    "tutor:defog",
+    "tutor:drillrun",
+    "tutor:dualwingbeat",
+    "tutor:flashcannon",
+    "tutor:furycutter",
+    "tutor:gigaimpact",
+    "tutor:hyperbeam",
+    "tutor:icywind",
+    "tutor:irondefense",
+    "tutor:ironhead",
+    "tutor:ominouswind",
+    "tutor:rest",
+    "tutor:rockslide",
+    "tutor:rocksmash",
+    "tutor:roost",
+    "tutor:skyattack",
+    "tutor:sleeptalk",
+    "tutor:spikes",
+    "tutor:stealthrock",
+    "tutor:steelbeam",
+    "tutor:swift",
+    "tutor:tailwind",
+    "tutor:twister",
+    "tutor:xscissor",
+    "legacy:attract",
+    "legacy:captivate",
+    "legacy:confide",
+    "legacy:counter",
+    "legacy:detect",
+    "legacy:doubleedge",
+    "legacy:doubleteam",
+    "legacy:frustration",
+    "legacy:hiddenpower",
+    "legacy:mimic",
+    "legacy:mudslap",
+    "legacy:naturalgift",
+    "legacy:return",
+    "legacy:round",
+    "legacy:secretpower",
+    "legacy:snore",
+    "legacy:swagger",
+    "legacy:toxic"
+  ],
+  "evolutions": []
+}

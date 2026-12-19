@@ -1,0 +1,332 @@
+{
+  "implemented": true,
+  "nationalPokedexNumber": 81,
+  "name": "Magnemite",
+  "primaryType": "electric",
+  "secondaryType": "steel",
+  "maleRatio": -1,
+  "height": 3,
+  "weight": 60,
+  "silenceStepSounds": true,
+  "pokedex": [
+    "cobblemon.species.magnemite.desc"
+  ],
+  "labels": [
+    "gen1"
+  ],
+  "aspects": [],
+  "abilities": [
+    "magnetpull",
+    "sturdy",
+    "h:analytic"
+  ],
+  "eggGroups": [
+    "mineral"
+  ],
+  "baseStats": {
+    "hp": 25,
+    "attack": 35,
+    "defence": 70,
+    "special_attack": 95,
+    "special_defence": 55,
+    "speed": 45
+  },
+  "evYield": {
+    "hp": 0,
+    "attack": 0,
+    "defence": 0,
+    "special_attack": 1,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "baseExperienceYield": 65,
+  "experienceGroup": "medium_fast",
+  "catchRate": 190,
+  "eggCycles": 20,
+  "baseFriendship": 50,
+  "baseScale": 0.9,
+  "hitbox": {
+    "width": 0.9,
+    "height": 0.6,
+    "fixed": false
+  },
+  "behaviour": {
+    "moving": {
+      "fly": {
+        "canFly": true
+      },
+      "swim": {
+        "avoidsWater": true
+      },
+      "walk": {
+        "canWalk": false
+      }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4",
+      "willSleepOnBed": true,
+      "times": [
+        "any"
+      ],
+      "drowsyChance": 0.0014,
+      "rouseChance": 0.0042
+    },
+    "herd": {
+      "maxSize": 9,
+      "toleratedLeaders": [
+        {
+          "pokemon": "geodude alolan",
+          "tier": 1
+        },
+        {
+          "pokemon": "nosepass",
+          "tier": 1
+        },
+        {
+          "pokemon": "beldum",
+          "tier": 1
+        },
+        {
+          "pokemon": "kling",
+          "tier": 1
+        },
+        {
+          "pokemon": "graveler alolan",
+          "tier": 2
+        },
+        {
+          "pokemon": "magnemite",
+          "tier": 2
+        },
+        {
+          "pokemon": "metang",
+          "tier": 2
+        },
+        {
+          "pokemon": "probopass",
+          "tier": 2
+        },
+        {
+          "pokemon": "klang",
+          "tier": 2
+        },
+        {
+          "pokemon": "golem alolan",
+          "tier": 3
+        },
+        {
+          "pokemon": "magneton",
+          "tier": 3
+        },
+        {
+          "pokemon": "metagross",
+          "tier": 3
+        },
+        {
+          "pokemon": "rotom",
+          "tier": 3
+        },
+        {
+          "pokemon": "klinklang",
+          "tier": 3
+        },
+        {
+          "pokemon": "magnezone",
+          "tier": 4
+        },
+        {
+          "pokemon": "sandyshocks",
+          "tier": 4
+        },
+        {
+          "pokemon": "irontreads",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironbundle",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironhands",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironjugulis",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironmoth",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironthorns",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironvaliant",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironleaves",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironboulder",
+          "tier": 4
+        },
+        {
+          "pokemon": "ironcrown",
+          "tier": 4
+        }
+      ]
+    },
+    "combat": {
+      "willDefendOwner": true
+    }
+  },
+  "drops": {
+    "amount": 4,
+    "entries": [
+      {
+        "item": "minecraft:raw_iron",
+        "quantityRange": "0-1"
+      },
+      {
+        "item": "cobblemon:magnet",
+        "percentage": 2.5
+      },
+      {
+        "item": "cobblemon:metal_coat",
+        "percentage": 2.5
+      },
+      {
+        "item": "cobblemon:shuca_berry",
+        "percentage": 2.5
+      }
+    ]
+  },
+  "moves": [
+    "1:tackle",
+    "1:thundershock",
+    "1:magnetbomb",
+    "4:supersonic",
+    "8:thunderwave",
+    "12:electroball",
+    "16:gyroball",
+    "20:spark",
+    "24:screech",
+    "28:magnetrise",
+    "32:flashcannon",
+    "36:discharge",
+    "40:metalsound",
+    "44:lightscreen",
+    "48:lockon",
+    "52:zapcannon",
+    "egg:electroweb",
+    "egg:explosion",
+    "egg:mirrorshot",
+    "egg:sonicboom",
+    "tm:charge",
+    "tm:chargebeam",
+    "tm:confuseray",
+    "tm:eerieimpulse",
+    "tm:electricterrain",
+    "tm:electroball",
+    "tm:electroweb",
+    "tm:endure",
+    "tm:explosion",
+    "tm:facade",
+    "tm:flash",
+    "tm:flashcannon",
+    "tm:gravity",
+    "tm:gyroball",
+    "tm:heavyslam",
+    "tm:helpinghand",
+    "tm:irondefense",
+    "tm:ironhead",
+    "tm:lightscreen",
+    "tm:magiccoat",
+    "tm:magnetrise",
+    "tm:metalsound",
+    "tm:protect",
+    "tm:raindance",
+    "tm:recycle",
+    "tm:reflect",
+    "tm:rest",
+    "tm:risingvoltage",
+    "tm:rollout",
+    "tm:sandstorm",
+    "tm:screech",
+    "tm:shockwave",
+    "tm:signalbeam",
+    "tm:sleeptalk",
+    "tm:steelbeam",
+    "tm:substitute",
+    "tm:sunnyday",
+    "tm:swift",
+    "tm:takedown",
+    "tm:terablast",
+    "tm:thunder",
+    "tm:thunderbolt",
+    "tm:thunderwave",
+    "tm:voltswitch",
+    "tm:wildcharge",
+    "tutor:chargebeam",
+    "tutor:electroweb",
+    "tutor:flashcannon",
+    "tutor:gravity",
+    "tutor:helpinghand",
+    "tutor:irondefense",
+    "tutor:ironhead",
+    "tutor:magiccoat",
+    "tutor:magnetrise",
+    "tutor:recycle",
+    "tutor:rest",
+    "tutor:risingvoltage",
+    "tutor:rollout",
+    "tutor:shockwave",
+    "tutor:signalbeam",
+    "tutor:sleeptalk",
+    "tutor:steelbeam",
+    "tutor:swift",
+    "tutor:thunderbolt",
+    "tutor:wildcharge",
+    "legacy:bide",
+    "legacy:confide",
+    "legacy:curse",
+    "legacy:doubleedge",
+    "legacy:doubleteam",
+    "legacy:frustration",
+    "legacy:headbutt",
+    "legacy:hiddenpower",
+    "legacy:mimic",
+    "legacy:naturalgift",
+    "legacy:psychup",
+    "legacy:rage",
+    "legacy:return",
+    "legacy:round",
+    "legacy:secretpower",
+    "legacy:snore",
+    "legacy:swagger",
+    "legacy:teleport",
+    "legacy:toxic"
+  ],
+  "evolutions": [
+    {
+      "id": "magnemite_magneton",
+      "variant": "level_up",
+      "result": "magneton",
+      "consumeHeldItem": false,
+      "learnableMoves": [
+        "triattack"
+      ],
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 30
+        }
+      ]
+    }
+  ]
+}

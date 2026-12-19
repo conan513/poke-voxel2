@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "CobbleCraft",
+  "description": "Végtelenített Minecraft-stílusú Cobblemon felfedező, gyűjtögető és harcolós többjátékos 3D világ.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
