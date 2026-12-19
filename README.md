@@ -4,9 +4,9 @@ A browser-based voxel Pokémon prototype built with React, Three.js, and TypeScr
 
 ## Cobblemon content
 
-The imported roster and assets are generated from the Cobblemon source checkout. The current import includes the 905 species marked `implemented: true` in its source data, with their models, textures, animations, resolver-selected shiny variants, and texture layers. Bounsweet and Pyukumuku do not have source animation files; 120 other species in that source revision are not marked implemented and have no complete model/texture set.
+The imported roster and assets are generated from the Cobblemon source checkout. The current import includes the 905 species marked `implemented: true` in its source data, with their models, textures, animations, resolver-selected shiny variants, and texture layers. Each species' assets are stored in one compressed pack and loaded on demand. Bounsweet and Pyukumuku do not have source animation files; 120 other species in that source revision are not marked implemented and have no complete model/texture set.
 
-The import preserves source asset and license files. Source revision and import counts are recorded in [the source manifest](./src/assets/cobblemon/source/source-manifest.json).
+The import preserves the source license. Source revision and import counts are recorded in [the source manifest](./src/assets/cobblemon/source/source-manifest.json).
 
 To regenerate the data and assets from a Cobblemon checkout:
 
@@ -15,7 +15,7 @@ bun run import:cobblemon /path/to/cobblemon
 bun run import:biomes /path/to/cobblemon
 ```
 
-Species, asset, and biome catalogs are generated in `src/data/`; imported source files are stored under `src/assets/cobblemon/source/` and loaded on demand by the game. The biome catalog includes vanilla Minecraft 1.21.1 biomes and optional modded biome IDs present in Cobblemon's biome tags. A production build copies these assets into the output.
+Species, asset, and biome catalogs are generated in `src/data/`; compressed per-species packs are stored under `src/assets/cobblemon/packs/` and loaded on demand by the game. The biome catalog includes vanilla Minecraft 1.21.1 biomes and optional modded biome IDs present in Cobblemon's biome tags. A production build copies these assets into the output.
 
 Biome families now use distinct terrain silhouettes, ground and foliage palettes, tree shapes, and family-specific vegetation. Additional ferns, coral, lilies, crystal growths, boulders, flower patches, and other details vary by biome. Seeded landmarks and solid, biome-themed structures such as cottages, temples, watchtowers, ruins, treehouses, and reefs are generated consistently across chunk boundaries. Biome regions are substantially larger, with ambient particle fields extending across the surrounding landscape; fireflies, petals, spores, dust, mist, embers, bubbles, and other effects vary by biome. Rain and snow remain separate weather effects.
 

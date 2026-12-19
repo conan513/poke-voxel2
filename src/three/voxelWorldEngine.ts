@@ -60,6 +60,7 @@ import {
   getSpeciesGeo,
   getSpeciesThreeTexture,
   getSpeciesTextureLayers,
+  releaseSpeciesAssetPack,
   updateSpeciesTextureAnimations,
 } from './cobblemonAssets';
 import { getCompanionOffset } from './companionPosition';
@@ -549,23 +550,27 @@ export class VoxelWorldEngine {
   public async createCreatureRig(slug: string, shiny: boolean): Promise<AnimatedRig> {
     const sp = SPECIES_MAP[slug];
     if (!sp) throw new Error(`Unknown species "${slug}".`);
-    const [geo, tex, anim, layers] = await Promise.all([
-      getSpeciesGeo(slug, shiny),
-      getSpeciesThreeTexture(slug, shiny),
-      getSpeciesAnimations(slug, shiny),
-      getSpeciesTextureLayers(slug, shiny),
-    ]);
-    const scale = (sp?.baseScale ?? 0.8) * 1.15;
-    return buildBedrockModel(
-      geo,
-      tex,
-      scale,
-      this.shadowTex,
-      anim,
-      slug,
-      layers,
-      getSpeciesAirborne(slug),
-    );
+    try {
+      const [geo, tex, anim, layers] = await Promise.all([
+        getSpeciesGeo(slug, shiny),
+        getSpeciesThreeTexture(slug, shiny),
+        getSpeciesAnimations(slug, shiny),
+        getSpeciesTextureLayers(slug, shiny),
+      ]);
+      const scale = (sp?.baseScale ?? 0.8) * 1.15;
+      return buildBedrockModel(
+        geo,
+        tex,
+        scale,
+        this.shadowTex,
+        anim,
+        slug,
+        layers,
+        getSpeciesAirborne(slug),
+      );
+    } finally {
+      releaseSpeciesAssetPack(slug);
+    }
   }
 
   public setPartner(slug: string, shiny: boolean) {

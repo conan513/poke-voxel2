@@ -15,5 +15,6 @@
     "bedrock/pokemon/resolvers",
     "textures/pokemon"
   ],
-  "sourceAssetFolders": 905
+  "sourceAssetFolders": 905,
+  "assetPackFormat": "gzip-pvpk-v1"
 }

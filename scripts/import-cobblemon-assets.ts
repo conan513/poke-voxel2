@@ -1,5 +1,15 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 
 type JsonRecord = Record<string, unknown>;
@@ -78,6 +88,8 @@ const sourceAssetsRoot = path.join(resourcesRoot, 'assets/cobblemon');
 const targetAssetsRoot = path.join(projectRoot, 'src/assets/cobblemon/source');
 const targetSpeciesRoot = path.join(targetAssetsRoot, 'data/cobblemon/species');
 const targetSourceAssetsRoot = path.join(targetAssetsRoot, 'assets/cobblemon');
+const targetPackRoot = path.join(projectRoot, 'src/assets/cobblemon/packs');
+const temporaryPackRoot = `${targetPackRoot}.tmp`;
 const targetRegistryPath = path.join(projectRoot, 'src/data/speciesRegistry.ts');
 const targetAssetsManifestPath = path.join(projectRoot, 'src/data/speciesAssets.ts');
 const assetDirectories = [
@@ -125,7 +137,7 @@ function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 
-function sourceAssetUrl(resourcePath: string, context: string): string {
+function sourceAssetId(resourcePath: string, context: string): string {
   const resourceName = resourcePath.split(':').at(-1)?.replace(/^\/+/, '');
   if (!resourceName) {
     throw new Error(`${context} has an invalid Cobblemon resource path.`);
@@ -138,7 +150,7 @@ function sourceAssetUrl(resourcePath: string, context: string): string {
   if (!existsSync(fullPath)) {
     throw new Error(`${context} references missing asset: ${resourcePath}`);
   }
-  return `/src/assets/cobblemon/source/assets/cobblemon/${relativePath.split(path.sep).join('/')}`;
+  return `cobblemon:${relativePath.split(path.sep).join('/')}`;
 }
 
 function resolveTexture(value: unknown, context: string): {
@@ -154,7 +166,7 @@ function resolveTexture(value: unknown, context: string): {
   if (rawFrames.length === 0) {
     throw new Error(`${context} has no supported texture path.`);
   }
-  const frames = rawFrames.map((frame, index) => sourceAssetUrl(frame, `${context} frame ${index + 1}`));
+  const frames = rawFrames.map((frame, index) => sourceAssetId(frame, `${context} frame ${index + 1}`));
   const frameDuration = isRecord(value)
     ? numberOrDefault(value.frame_duration ?? value.frameDuration, 1)
     : 1;
@@ -255,7 +267,7 @@ function resourcePathToModelFile(
   modelReference: string,
   folder: string,
   slug: string,
-): { filePath: string; publicPath: string; modelStem: string } {
+): { filePath: string; assetId: string; modelStem: string } {
   const modelName = modelReference.split(':').at(-1);
   if (!modelName) {
     throw new Error(`Species ${slug} has an invalid model reference.`);
@@ -268,7 +280,7 @@ function resourcePathToModelFile(
   const modelStem = modelName.replace(/\.geo$/, '');
   return {
     filePath,
-    publicPath: sourceAssetUrl(`bedrock/pokemon/models/${folder}/${modelFile}`, `Species ${slug} model`),
+    assetId: sourceAssetId(`bedrock/pokemon/models/${folder}/${modelFile}`, `Species ${slug} model`),
     modelStem,
   };
 }
@@ -281,7 +293,7 @@ function findAnimation(folder: string, slug: string, modelStem: string): string 
     .find((name) => names.includes(name));
   const selected = preferred ?? names[0];
   if (!selected) return null;
-  return sourceAssetUrl(
+  return sourceAssetId(
     `bedrock/pokemon/animations/${folder}/${selected}`,
     `Species ${slug} animation`,
   );
@@ -336,7 +348,7 @@ function makeResolvedVariant(
   const layerValue = variation.layers ?? baseVariation?.layers;
 
   return {
-    model: model.publicPath,
+    model: model.assetId,
     animation,
     texture: textureData.texture,
     textureFrames: textureData.frames,
@@ -430,9 +442,71 @@ function countSourceSpeciesDefinitions(): number {
     }, 0);
 }
 
-function copyDirectory(source: string, target: string) {
-  mkdirSync(path.dirname(target), { recursive: true });
-  cpSync(source, target, { recursive: true, force: true });
+function getVariantAssetIds(variant: ResolvedVariant): string[] {
+  return [...new Set([
+    variant.model,
+    ...(variant.animation ? [variant.animation] : []),
+    variant.texture,
+    ...variant.textureFrames,
+    ...variant.layers.flatMap((layer) => [layer.texture, ...layer.textureFrames]),
+  ])];
+}
+
+function readPackedSourceAsset(assetId: string, slug: string): Buffer {
+  const prefix = 'cobblemon:';
+  if (!assetId.startsWith(prefix)) {
+    throw new Error(`Species ${slug} asset ID is outside the Cobblemon source assets.`);
+  }
+  const relativePath = assetId.slice(prefix.length);
+  const filePath = path.resolve(sourceAssetsRoot, relativePath);
+  const resolvedRelativePath = path.relative(sourceAssetsRoot, filePath);
+  if (resolvedRelativePath.startsWith('..') || path.isAbsolute(resolvedRelativePath)) {
+    throw new Error(`Species ${slug} asset resolves outside the Cobblemon source assets.`);
+  }
+  if (!existsSync(filePath)) {
+    throw new Error(`Species ${slug} references missing asset: ${assetId}`);
+  }
+  return readFileSync(filePath);
+}
+
+function writeSpeciesPacks(entries: ImportEntry[]) {
+  rmSync(temporaryPackRoot, { recursive: true, force: true });
+  mkdirSync(temporaryPackRoot, { recursive: true });
+
+  try {
+    for (const entry of entries) {
+      const assetIds = [...new Set([
+        ...getVariantAssetIds(entry.assets.normal),
+        ...getVariantAssetIds(entry.assets.shiny),
+      ])];
+      const payloads = assetIds.map((assetId) => readPackedSourceAsset(assetId, entry.species.slug));
+      const assets: Record<string, { offset: number; size: number; contentType: string }> = {};
+      let offset = 0;
+      for (let index = 0; index < assetIds.length; index += 1) {
+        const assetId = assetIds[index];
+        const payload = payloads[index];
+        assets[assetId] = {
+          offset,
+          size: payload.length,
+          contentType: assetId.endsWith('.png') ? 'image/png' : 'application/json',
+        };
+        offset += payload.length;
+      }
+
+      const header = Buffer.from(JSON.stringify({ version: 1, assets }), 'utf8');
+      const prefix = Buffer.alloc(8);
+      prefix.write('PVPK', 0, 'ascii');
+      prefix.writeUInt32BE(header.length, 4);
+      const pack = gzipSync(Buffer.concat([prefix, header, ...payloads]));
+      writeFileSync(path.join(temporaryPackRoot, `${entry.species.slug}.pack.gz`), pack);
+    }
+
+    rmSync(targetPackRoot, { recursive: true, force: true });
+    renameSync(temporaryPackRoot, targetPackRoot);
+  } catch (error) {
+    rmSync(temporaryPackRoot, { recursive: true, force: true });
+    throw error;
+  }
 }
 
 function writeSpeciesRegistry(entries: ImportEntry[]) {
@@ -524,23 +598,12 @@ function main() {
   }).trim();
   const importedFolders = new Set(entries.map((entry) => entry.folder));
 
-  for (const entry of entries) {
-    const generationTarget = path.join(targetSpeciesRoot, entry.generation);
-    mkdirSync(generationTarget, { recursive: true });
-    cpSync(entry.sourceFile, path.join(generationTarget, `${entry.species.slug}.json`));
-    for (const directory of assetDirectories) {
-      const sourceDirectory = path.join(sourceAssetsRoot, directory, entry.folder);
-      if (!existsSync(sourceDirectory)) continue;
-      const targetDirectory = path.join(targetSourceAssetsRoot, directory, entry.folder);
-      copyDirectory(sourceDirectory, targetDirectory);
-    }
-  }
-
   const sourceLicense = path.join(sourceRoot, 'LICENSE');
   if (existsSync(sourceLicense)) {
     mkdirSync(targetAssetsRoot, { recursive: true });
     cpSync(sourceLicense, path.join(targetAssetsRoot, 'LICENSE'));
   }
+  writeSpeciesPacks(entries);
   writeSpeciesRegistry(entries);
   writeSpeciesAssets(entries);
   writeFileSync(
@@ -556,8 +619,11 @@ function main() {
         .map((entry) => entry.species.slug),
       importedAssetDirectories: assetDirectories,
       sourceAssetFolders: [...importedFolders].length,
+      assetPackFormat: 'gzip-pvpk-v1',
     }, null, 2)}\n`,
   );
+  rmSync(targetSpeciesRoot, { recursive: true, force: true });
+  rmSync(targetSourceAssetsRoot, { recursive: true, force: true });
   console.log(
     `Imported ${entries.length} implemented species from Cobblemon ${sourceRevision}; ` +
     `${entries.filter((entry) => entry.assets.normal.animation).length} have source animations.`,
